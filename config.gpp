@@ -1,0 +1,58 @@
+// Game surface dimensions
+SURF_W = 384 ; SURF_H = 216
+SURF_CX = SURF_W/2 ; SURF_CY = SURF_H/2;
+SURF_CX! = (cx + SURF_CX) ; SURF_CY! = (cy + SURF_CY)
+SURF_SCALED_W = oScreenHandler.screenWidth
+SURF_SCALED_H = oScreenHandler.screenHeight
+
+// Touch correction
+// Using the GUI formula in oScreenHandler.draw
+GUI_H = window_get_height()
+GUI_W = GUI_H * (16.0 / 9.0)
+
+SCALE_HORIZ = GUI_W / SURF_SCALED_W
+SCALE_VERT = GUI_H / SURF_SCALED_H
+
+MX_RAW = device_mouse_x(i)
+MY_RAW = device_mouse_y(i)
+
+// Equivalent to mx + (mx - surf_cx) * (scale_horiz - 1)
+// (Just adding a fraction of the distance from center to correct
+// the mx_raw inward touch effect)
+MX_CORRECTED = SCALE_HORIZ * (MX_RAW - SURF_CX!) + SURF_CX!;
+MY_CORRECTED = SCALE_VERT * (MY_RAW - SURF_CY!) + SURF_CY!;
+
+// Sprite dimensions
+DPAD_W = 72 ; DPAD_H = DPAD_W
+BTN_W = 32 ; BTN_H = BTN_W
+START_W = 60 ; START_H = 22
+
+// Collision
+DPAD_COL_R = 44
+DPAD_DEADZONE_R = 16
+BTN_COL_R = 24
+START_COL_INC = 8
+
+// Draw coordinates
+DPAD_X = 8
+DPAD_Y = SURF_H - DPAD_H - 8
+DPAD_CX = DPAD_X + DPAD_W/2
+DPAD_CY = DPAD_Y + DPAD_H/2
+
+A_X = SURF_W - (BTN_W + 8)
+A_Y = SURF_H - 2*(BTN_H + 8)
+A_CX = A_X + BTN_W/2
+A_CY = A_Y + BTN_H/2
+
+B_X = SURF_W - 2*(BTN_W + 8)
+B_Y = SURF_H - (BTN_H + 8)
+B_CX = B_X + BTN_W/2
+B_CY = B_Y + BTN_H/2
+
+START_X = SURF_W/2 - START_W/2
+START_Y = SURF_H - START_H - 4
+START_X! = cx + START_X
+START_Y! = cy + START_Y
+START_PTS! = START_X!, START_Y!, START_X! + START_W, START_Y! + START_H 
+
+
