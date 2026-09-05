@@ -4,14 +4,15 @@
 	- Locate your UFO50 installation folder. It will be in your `Steam/` folder under `/steamapps/common`
 	- **Back up the entire `UFO 50/` folder** (ideally after you have ran UFO50 once)
 	- This mod will use only the data.win file in `UFO 50/`, but the entire folder is required when packaging the game as an APK
-2. Install [UTMT](https://github.com/UnderminersTeam/UndertaleModTool)
+2. Install [UTMT](https://github.com/UnderminersTeam/UndertaleModTool) CLI
+    - GUI is not currently supported
 3. Run `mod.csx` from UTMT
-	- In the GUI
-    	1. Open UFO 50's data.win via `File > Open`
-    	2. Navigate to `Scripts > Run other script`, then locate `mod.csx` and run it
-    	3. Save the current project via `File > Save` to a new name like `out.win` (**IMPORTANT**)
-    - In the CLI
-    	1. Use `./UndertaleModCli load <path to UFO50's data.win> -s <path to this project's mod.csx> -o out.win`, replacing the content in angle brackets as required
+	1. Open a command prompt
+	2. Navigate to the folder where UndertaleModCli is installed
+	3. Execute the mod command
+		- `UndertaleModCli.exe load <path to UFO50's data.win> -s <path to this project's mod.csx> -o out.win` (Windows)
+    	- `./UndertaleModCli load <path to UFO50's data.win> -s <path to this project's mod.csx> -o out.win` (Linux/Mac)
+		- Replace the content in angle brackets as required
 4. Replace UFO50's original `data.win` with your new `out.win`
     - Note that it will need to be named `data.win` for UFO50 to function
 5. Touch controls should be working at this point -- test them out by launching the game!
