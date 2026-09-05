@@ -1,3 +1,5 @@
+DEBUG_MODE = false
+
 // Game surface dimensions
 SURF_W = 384 ; SURF_H = 216
 SURF_CX = SURF_W/2 ; SURF_CY = SURF_H/2;
@@ -31,7 +33,7 @@ START_W = 60 ; START_H = 22
 DPAD_COL_R = 44
 DPAD_DEADZONE_R = 16
 BTN_COL_R = 24
-START_COL_INC = 8
+// see also: START_PTS!
 
 // Draw coordinates
 DPAD_X = 8

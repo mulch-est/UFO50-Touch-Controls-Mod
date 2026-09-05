@@ -1,4 +1,4 @@
-mode_debug = false;
+mode_debug = DEBUG_MODE;
 
 t_last_x_raw = 0;
 t_last_y_raw = 0;
